@@ -25,11 +25,48 @@ class Resistor:
         return power
     def __str__(self):
         return f"The resistor is {str(self.resistance)} ohms"
-    
+
+from Circuit_Calculator import resistance_series, resistance_parallel
+class Circuit:
+    def __init__(self, s_resistors, p_resistors):
+        self.s_resistors = []
+        self.p_resistors = []
+        for r in s_resistors:
+            self.add_series(r)
+        for r in p_resistors:
+            self.add_parallel(r)
+    def total_series(self):
+        s_list = []
+        for r in self.s_resistors:
+            s_list.append(r.resistance)
+        return resistance_series(s_list)
+    def total_parallel(self):
+        p_list = []
+        for r in self.p_resistors:
+            p_list.append(r.resistance)
+        return resistance_parallel(p_list)
+    def add_series(self, resistor):
+        self.s_resistors.append(resistor)
+    def add_parallel(self, resistor):
+        self.p_resistors.append(resistor)
+    def total_resistance(self):
+        parallel = self.total_parallel()
+        series = self.total_series()
+        return series + parallel
+    def __str__(self):
+        return f"The list of series resistors is {str(self.s_resistors)} and the list of parallel resistors is {str(self.p_resistors)}"
 
 
-r1 = Resistor(5)
-print(r1)
+if __name__ == "__main__":
+    r1 = Resistor(5)
+    series = [5, 10, 5]
+    parallel = [5, 10, 5]
+    r2 = Circuit(series, parallel)
+    print(r2)
+    print(r1)
 
-r1.current(20)
-r1.voltage_drop(8)
+    r1.current(20)
+    r1.voltage_drop(8)
+
+    c = Circuit([Resistor(5), Resistor(10)], [Resistor(5), Resistor(10)])
+    print(c.total_resistance())

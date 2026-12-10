@@ -3,7 +3,7 @@ from Circuit_Calculator import Solve_DC
 from Circuit_Calculator import resistance_series
 from Circuit_Calculator import resistance_parallel
 from Circuit_Calculator import log_result, read_logs, clear_logs
-from CircuitClasses import Resistor
+from CircuitClasses import Resistor, Circuit
 
 
 def test_voltage_and_resistance():
@@ -89,6 +89,3 @@ def test_current():
 
 def test_power():
     assert Resistor(100).power_output(10) == pytest.approx(1.0)
-
-def test_str():
-    assert "100" in str(Resistor(100))

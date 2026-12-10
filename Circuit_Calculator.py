@@ -137,11 +137,12 @@ if __name__ == "__main__":
                     Total_REQ += resistance_parallel(Resistors_Parallel)
                 Resistance_text = (f"{Total_REQ:.3f} Ohms")
                 print(f"The Total Resistance in your circuit is {Resistance_text} ")
-
                 log_result("Resistance Calculation", Resistance_text)
 
             except (ValueError, ZeroDivisionError) as e:
                 print(e)
+
+                
     elif Decision == "3":
         History = input("Would you like to see your history? (Y/N) ").upper()
         if History == "Y":
