@@ -54,13 +54,17 @@ class Circuit:
         series = self.total_series()
         return series + parallel
     def __str__(self):
-        return f"The list of series resistors is {str(self.s_resistors)} and the list of parallel resistors is {str(self.p_resistors)}"
+        pass
+        series = [r.resistance for r in self.s_resistors]
+        parallel = [r.resistance for r in self.p_resistors]
+        return f"The list of series resistors is {series} and the list of parallel resistors is {parallel}"
 
 
 if __name__ == "__main__":
     r1 = Resistor(5)
-    series = [5, 10, 5]
-    parallel = [5, 10, 5]
+    series = [Resistor(5), Resistor(10), Resistor(5)]
+    parallel = [Resistor(5), Resistor(10), Resistor(5)]
+
     r2 = Circuit(series, parallel)
     print(r2)
     print(r1)
@@ -69,4 +73,7 @@ if __name__ == "__main__":
     r1.voltage_drop(8)
 
     c = Circuit([Resistor(5), Resistor(10)], [Resistor(5), Resistor(10)])
+    for r in c.p_resistors:
+        print(r.resistance)
     print(c.total_resistance())
+    print(c)

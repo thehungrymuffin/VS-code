@@ -89,3 +89,4 @@ def test_current():
 
 def test_power():
     assert Resistor(100).power_output(10) == pytest.approx(1.0)
+
